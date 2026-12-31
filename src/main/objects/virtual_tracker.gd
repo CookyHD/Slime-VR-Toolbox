@@ -10,12 +10,6 @@ var past_rotation:Quaternion
 var past_acceleration:Vector3
 
 var index:int = 0
-var type:TrackerType = TrackerType.FUSION
-
-enum TrackerType {
-	CONTROLLER,
-	FUSION
-}
 
 const MARGIN:float = 0.1
 const TIMEOUT:int = 3000
@@ -48,7 +42,7 @@ func send_discovery_message() -> void:
 		.addByte8(8)											# 08
 		.addByte8(95)											# 5F
 		.addByte16(index)										# 16bit Index Number
-		.addByte8(240 + int( type )) 							# Converts to 0xF<Type>
+		.addByte8(240 + 0) 							# Converts to 0xF<Type>
 		.addByte8()
 		.finish()
 	)
